@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Aurora Theme Form</title>
+  <style>
+    body {
+      background-color: #0a0a0a;
+      font-family: Arial, sans-serif;
+      padding: 50px;
+      color: lightcyan;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 300px;
+    }
+
+    .aurora-label {
+      font-size: 16px;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 10px;
+      background: linear-gradient(135deg,
+        #00ffe7,
+        #7f00ff,
+        #ff007f,
+        #00ff88
+      );
+      background-size: 300% 300%;
+      animation: auroraAnimation 6s ease infinite;
+      color: lightgray;
+    }
+
+    .aurora-input {
+      padding: 12px;
+      font-size: 16px;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      background: linear-gradient(#0a0a0a, #0a0a0a) padding-box,
+                  linear-gradient(135deg,
+                    #00ffe7,
+                    #7f00ff,
+                    #ff007f,
+                    #00ff88) border-box;
+      background-size: 300% 300%;
+      animation: auroraAnimation 6s ease infinite;
+      color: white;
+      outline: none;
+    }
+
+    .aurora-input::placeholder {
+      color: #cccccc;
+    }
+
+    .aurora-input:focus {
+      border-width: 2px;
+      box-shadow: 0 0 10px #00ffe7;
+    }
+
+    @keyframes auroraAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-group">
+    <label for="email" class="aurora-label">Email</label>
+    <input type="email" id="email" name="email" class="aurora-input" placeholder="exemplu@email.com">
+  </div>
+  <br>
+  <form action="script.php" method="POST">
+  	<label for="color" class="aurora-label">Color:</label>
+  	<input type="text" name="color" id="color" class="aurora-input" placeholder="enter color...">
+  </form>
+  <br>
+  <div class="form-group">
+	<label for="password" class="aurora-label">Password</label>
+	<input type="password" name="password" id="password" class="aurora-input" placeholder="enter password...">
+  </div>
+  <br>
+  <hr class="aurora-label">
+  <br>
+  <form action="script.php" method="POST">
+  	<input type="radio" name="country" id="romania" class="aurora-input">
+  	<label for="romania" class="aurora-label">Romania</label>
+
+  	<input type="radio" name="country" id="serbia" class="aurora-input">
+  	<label for="serbia" class="aurora-label">Serbia</label>
+
+  	<input type="radio" name="country" id="ukraine" class="aurora-input" checked="checked">
+  	<label for="ukraine" class="aurora-label">Ukraine</label>
+
+  	<input type="radio" name="country" id="china" class="aurora-input">
+  	<label for="china" class="aurora-label">China</label>
+
+  	<input type="radio" name="country" id="japan" class="aurora-input">
+  	<label for="japan" class="aurora-label">Japan</label>
+  </form>
+  <br>
+  <hr>
+  <hr>
+  <br>
+  <form action="script" method="POST">
+  	<input type="checkbox" name="question" value="accord" id="question" checked="checked">
+  	<label for="question">Sunteti de acord cu conditiile Rosca Enterprise.</label>
+
+  	<input type="submit" value="Submit" class="aurora-input">
+  </form>
+  <br>
+  <hr>
+  <hr>
+  <br>
+  <form action="script" method="POST">
+  	<label for="quantity">Please select number of units:</label>
+
+  	<input name="quantity" type="number" min="1" max="10" class="aurora-input">
+  </form>
+  <form action="script.php" method="POST">
+  	<label for="favcolor" class="aurora-label">Color:</label>
+  	<input type="color" name="favcolor" id="favcolor" class="aurora-input">
+  </form>
+  <br>
+  <br>
+  <form action="script.php" method="POST">
+  	<label for="points" class="aurora-label">Number points:</label>
+  	<input type="range" name="points" min="0" max="200" id="range" class="aurora-input">
+  	<br>
+  	<br>
+  	<hr>
+  	<br>
+  	<textarea name="description" id="description" class="aurora-input">Introduct the description...
+  	</textarea>
+  </form>
+  <br>
+  <br>
+  <hr>
+  <br>
+  <br>
+  <form action="script.php" method="POST">
+  	<button type="button" class="aurora-label">
+  		<h1>THIS IS H1 INSIDE BUTTON</h1>
+  	</button>
+  	<button type="button" class="aurora-label">
+  		<h2>THIS IS H2 INSIDE BUTTON</h2>
+  	</button>
+  </form>
+  <br>
+  <br>
+  <hr>
+  <hr>
+  <br>
+  <br>
+  <form action="script.php" method="POST">
+  	<select class="aurora-label" multiple="multiple">
+  		<option value="Serbia">Serbia</option>
+  		<option value="Romania">Romania</option>
+  		<option value="Ukraine">Ukraine</option>
+  		<option value="Russia">Russia</option>
+  		<option value="Danmark">Danmark</option>
+  		<option value="United Kingdom">United Kingdom</option>
+  	</select>
+  </form>
+</body>
+</html>

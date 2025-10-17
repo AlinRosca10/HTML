@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Aurora Theme Form</title>
+  <style>
+    input::placeholder{
+      font-style: italic;
+    }
+    body {
+      background-color: #0a0a0a;
+      font-family: Arial, sans-serif;
+      padding: 50px;
+      color: white;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 300px;
+      margin-bottom: 20px;
+    }
+
+    .aurora-label {
+      font-size: 16px;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 10px;
+      background: linear-gradient(135deg,
+        #00ffe7,
+        #7f00ff,
+        #ff007f,
+        #00ff88
+      );
+      background-size: 300% 300%;
+      animation: auroraAnimation 6s ease infinite;
+      color: white;
+    }
+
+    .aurora-input,
+    .aurora-select {
+      padding: 12px;
+      font-size: 16px;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      background: linear-gradient(#0a0a0a, #0a0a0a) padding-box,
+                  linear-gradient(135deg,
+                    #00ffe7,
+                    #7f00ff,
+                    #ff007f,
+                    #00ff88) border-box;
+      background-size: 300% 300%;
+      animation: auroraAnimation 6s ease infinite;
+      color: white;
+      outline: none;
+      appearance: none; /* Elimină stilul default */
+      -webkit-appearance: none;
+      -moz-appearance: none;
+    }
+
+    .aurora-input::placeholder {
+      color: #cccccc;
+    }
+
+    .aurora-input:focus,
+    .aurora-select:focus {
+      border-width: 2px;
+      box-shadow: 0 0 10px #00ffe7;
+    }
+
+    @keyframes auroraAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body>
+  <form action="script.php" method="POST" class="aurora-select">
+    <input type="checkbox" name="question" value="like" id="question" checked>
+    <label for="question">I like HTML5 with CSS3 and JavaScript!</label>
+
+    <input type="submit" class="aurora-input" value="Submit" name="Submit_question" id="question1">
+  </form>
+</body>
+</html>

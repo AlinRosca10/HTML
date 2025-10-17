@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Aurora Theme Form</title>
+  <style>
+    body {
+      background-color: #0a0a0a;
+      font-family: Arial, sans-serif;
+      padding: 50px;
+      color: white;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 300px;
+      margin-bottom: 20px;
+    }
+
+    .aurora-label {
+      font-size: 16px;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 10px;
+      background: linear-gradient(135deg,
+        #00ffe7,
+        #7f00ff,
+        #ff007f,
+        #00ff88
+      );
+      background-size: 300% 300%;
+      animation: auroraAnimation 6s ease infinite;
+      color: white;
+    }
+
+    .aurora-input,
+    .aurora-select,
+    .aurora-color {
+      padding: 12px;
+      font-size: 16px;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      background: linear-gradient(#0a0a0a, #0a0a0a) padding-box,
+                  linear-gradient(135deg,
+                    #00ffe7,
+                    #7f00ff,
+                    #ff007f,
+                    #00ff88) border-box;
+      background-size: 300% 300%;
+      animation: auroraAnimation 6s ease infinite;
+      color: white;
+      outline: none;
+    }
+
+    .aurora-input::placeholder {
+      color: #cccccc;
+    }
+
+    .aurora-input:focus,
+    .aurora-select:focus,
+    .aurora-color:focus {
+      border-width: 2px;
+      box-shadow: 0 0 10px #00ffe7;
+    }
+
+    .aurora-color {
+      height: 50px;
+      cursor: pointer;
+    }
+
+    .color-preview {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .color-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    @keyframes auroraAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-group">
+    <label for="email" class="aurora-label">Email</label>
+    <input type="email" id="email" name="email" class="aurora-input" placeholder="exemplu@email.com">
+  </div>
+
+  <div class="form-group">
+    <label for="options" class="aurora-label">Selectează opțiunea</label>
+    <select id="options" name="options" class="aurora-select">
+      <option value="" disabled selected>Alege o opțiune</option>
+      <option value="1">Opțiunea 1</option>
+      <option value="2">Opțiunea 2</option>
+      <option value="3">Opțiunea 3</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="colorpicker" class="aurora-label">Alege o culoare</label>
+    <input type="color" id="colorpicker" name="colorpicker" class="aurora-color">
+    <div class="color-preview">
+      <div class="color-box" id="colorBox"></div>
+      <span id="colorValue">#ffffff</span>
+    </div>
+  </div>
+
+  <script>
+    const colorInput = document.getElementById("colorpicker");
+    const colorValue = document.getElementById("colorValue");
+    const colorBox = document.getElementById("colorBox");
+
+    colorInput.addEventListener("input", function () {
+      const color = colorInput.value;
+      colorValue.textContent = color;
+      colorBox.style.backgroundColor = color;
+    });
+
+    // Inițializare la încărcare
+    window.addEventListener("DOMContentLoaded", () => {
+      const color = colorInput.value;
+      colorValue.textContent = color;
+      colorBox.style.backgroundColor = color;
+    });
+  </script>
+
+</body>
+</html>
